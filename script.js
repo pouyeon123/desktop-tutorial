@@ -144,36 +144,72 @@ document.querySelectorAll('.faq-q').forEach(btn => {
   });
 });
 
-/* ── Order form ── */
+/* ── Order form: 메일 앱에 견적 내용을 채워 연다 ── */
+const ORDER_EMAIL = 'tysponge@naver.com';
 const orderForm = document.getElementById('orderForm');
+
+function orderText(form) {
+  const val = n => form.elements[n].value.trim();
+  const mm  = n => (val(n) ? val(n) + 'mm' : '');
+  return [
+    ['성함/회사명', val('name')],
+    ['연락처', val('phone')],
+    ['이메일', val('email')],
+    ['희망 소재', form.elements.material.selectedOptions[0].text],
+    ['가로', mm('width')],
+    ['세로', mm('height')],
+    ['두께', mm('thickness')],
+    ['수량', val('qty')],
+    ['사용 용도', val('purpose')],
+    ['추가 요청사항', val('message')]
+  ].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
+}
+
+function mailUrl(body) {
+  return 'mailto:' + ORDER_EMAIL + '?subject=' + encodeURIComponent('[견적 요청] 홈페이지') +
+    '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+}
+
 if (orderForm) {
   orderForm.addEventListener('submit', e => {
     e.preventDefault();
-    const btn  = document.getElementById('submitBtn');
     const done = document.getElementById('orderDone');
-    if (!btn || !done) return;
+    const text = orderText(orderForm);
+    // Windows는 긴 mailto 주소를 열지 못하므로, 길면 복사해서 붙여넣도록 안내한다
+    const limit = /Windows/.test(navigator.userAgent) ? 1900 : 6000;
+    let url = mailUrl(text);
+    const long = url.length > limit;
+    if (long) url = mailUrl('(복사한 견적 내용을 여기에 붙여넣어 주세요)');
 
-    btn.textContent = '처리 중...';
-    btn.disabled = true;
+    document.getElementById('orderText').value = text;
+    document.getElementById('copyMsg').textContent = '';
+    document.getElementById('mailLink').href = url;
+    document.getElementById('orderGuide').textContent = long
+      ? "내용이 길어 메일에 자동으로 채우지 못했습니다. '내용 복사'를 누른 뒤 메일에 붙여넣어 보내 주세요."
+      : '메일 앱이 열리지 않으면 내용을 복사해 ' + ORDER_EMAIL + ' 으로 보내 주세요.';
 
-    setTimeout(() => {
-      orderForm.style.display = 'none';
-      done.style.display = 'block';
-      done.classList.add('on');
-      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 800);
+    orderForm.style.display = 'none';
+    done.style.display = 'block';
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!long) window.location.href = url;
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const box = document.getElementById('orderText');
+    const msg = document.getElementById('copyMsg');
+    try {
+      await navigator.clipboard.writeText(box.value);
+      msg.textContent = '복사했습니다. ' + ORDER_EMAIL + ' 으로 보내 주세요.';
+    } catch (err) {
+      box.focus();
+      box.select();
+      msg.textContent = '내용을 선택했습니다. 직접 복사해 주세요.';
+    }
   });
 }
 
 function resetOrderForm() {
-  const form = document.getElementById('orderForm');
-  const done = document.getElementById('orderDone');
-  const btn  = document.getElementById('submitBtn');
-  if (!form || !done || !btn) return;
-
-  form.reset();
-  form.style.display = 'block';
-  done.style.display = 'none';
-  btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>견적 요청 보내기';
-  btn.disabled = false;
+  document.getElementById('orderDone').style.display = 'none';
+  orderForm.style.display = 'block';
+  orderForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }

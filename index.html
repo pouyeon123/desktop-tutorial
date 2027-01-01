@@ -11,7 +11,7 @@
   <title>TY스펀지 | 스펀지 주문제작 전문</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=c8809075341f3a547eea0a12955c6445&libraries=services&autoload=false"></script>
 </head>
 <body>
@@ -366,7 +366,7 @@
       <div class="section-head" data-reveal>
         <span class="tag">주문하기</span>
         <h2>맞춤 주문 &amp; 견적 신청</h2>
-        <p>아래 양식을 작성하시면 <strong>영업일 1일 내</strong> 담당자가 연락드립니다.</p>
+        <p>양식을 작성하면 메일 앱에 내용이 채워집니다. 메일을 보내 주시면 <strong>영업일 1일 내</strong> 담당자가 연락드립니다.</p>
       </div>
       <div class="order-layout">
         <aside class="order-aside" data-reveal>
@@ -409,15 +409,20 @@
             <label class="agree-check"><input type="checkbox" id="agreeCheck" required /><span>개인정보 수집·이용에 동의합니다</span></label>
             <button type="submit" id="submitBtn" class="btn btn-primary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              견적 요청 보내기
+              메일로 견적 요청하기
             </button>
           </div>
         </form>
         <div id="orderDone" class="order-done" style="display:none">
-          <div class="done-icon">✓</div>
-          <h3>접수 완료!</h3>
-          <p>영업일 기준 1일 내 담당자가 연락드립니다.</p>
-          <button class="btn btn-outline-primary" onclick="resetOrderForm()">새 주문 신청</button>
+          <h3>메일에서 '보내기'를 눌러야 접수됩니다</h3>
+          <p id="orderGuide"></p>
+          <textarea id="orderText" class="order-text" rows="10" readonly aria-label="견적 요청 내용"></textarea>
+          <p id="copyMsg" role="status"></p>
+          <div class="done-actions">
+            <a id="mailLink" class="btn btn-primary" href="mailto:tysponge@naver.com">메일 앱 열기</a>
+            <button type="button" id="copyBtn" class="btn btn-outline-primary">내용 복사</button>
+            <button type="button" class="btn btn-outline-primary" onclick="resetOrderForm()">내용 수정하기</button>
+          </div>
         </div>
       </div>
     </div>
@@ -492,6 +497,6 @@
     <button id="topBtn" class="float-btn float-top" aria-label="맨 위로">↑</button>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

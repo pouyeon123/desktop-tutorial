@@ -427,6 +427,9 @@ strong{ font-weight: 700; }
 }
 .order-done h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
 .order-done > p { color: var(--t2); margin-bottom: 24px; }
+.order-done > #copyMsg { min-height: 1.6em; margin: 8px 0 12px; font-weight: 700; color: var(--p); }
+.order-text { width: 100%; padding: 14px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; background: #fff; color: inherit; }
+.done-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 
 /* 16. Contact
    ========================================================== */
