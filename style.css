@@ -228,19 +228,13 @@ strong{ font-weight: 700; }
 .about-visual {
   position: relative;
 }
-.feature-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-  padding: 14px;
+.product-photo {
+  border-radius: var(--r); overflow: hidden; box-shadow: var(--sh2);
 }
-.feat {
-  background: var(--wh); border: 1.5px solid var(--bd); border-radius: var(--r);
-  padding: 24px 16px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.05);
-  transition: all var(--tr);
+.product-photo img {
+  width: 100%; display: block; object-fit: cover;
+  border-radius: var(--r);
 }
-.feat:hover { transform: translateY(-3px); box-shadow: var(--sh); }
-.feat span  { font-size: 26px; display: block; margin-bottom: 8px; }
-.feat b     { display: block; font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-.feat p     { font-size: 12px; color: var(--t2); }
 
 .years-badge {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
