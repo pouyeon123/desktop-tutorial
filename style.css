@@ -228,12 +228,28 @@ strong{ font-weight: 700; }
 .about-visual {
   position: relative;
 }
-.product-photo {
-  border-radius: var(--r); overflow: hidden; box-shadow: var(--sh2);
+.feature-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  padding: 14px;
 }
-.product-photo img {
-  width: 100%; display: block; object-fit: cover;
-  border-radius: var(--r);
+.feat {
+  background: var(--wh); border: 1.5px solid var(--bd); border-radius: var(--r);
+  padding: 24px 16px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  transition: all var(--tr);
+}
+.feat:hover { transform: translateY(-3px); box-shadow: var(--sh); }
+.feat span  { font-size: 26px; display: block; margin-bottom: 8px; }
+.feat b     { display: block; font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.feat p     { font-size: 12px; color: var(--t2); }
+
+.card-head-img {
+  padding: 0; overflow: hidden; height: 160px; position: relative; background: #fff7ed;
+}
+.card-product-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.card-head-img .card-badge {
+  position: absolute; top: 12px; right: 12px;
 }
 
 .years-badge {
